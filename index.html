@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AT BOT VIP PRO</title>
+
+<style>
+body {
+    margin:0;
+    font-family: Arial;
+    background: linear-gradient(#000,#222);
+    color:white;
+    text-align:center;
+}
+h1 { color: gold; }
+
+button {
+    padding:15px;
+    margin:5px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    width:30%;
+}
+
+.P { background:#3498db; }
+.B { background:#e74c3c; }
+.T { background:#2ecc71; }
+
+.road {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-top:10px;
+}
+
+.dot {
+    width:20px;
+    height:20px;
+    border-radius:50%;
+    margin:2px;
+}
+
+.box {
+    margin-top:15px;
+    padding:15px;
+    background:#111;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎰 AT BOT VIP PRO</h1>
+
+<div>
+    <button class="P" onclick="add('P')">PLAYER</button>
+    <button class="B" onclick="add('B')">BANKER</button>
+    <button class="T" onclick="add('T')">TIE</button>
+</div>
+
+<div class="road" id="road"></div>
+
+<div class="box" id="ai"></div>
+
+<script>
+let history = [];
+
+function add(r){
+    history.push(r);
+    render();
+}
+
+function render(){
+    let road = document.getElementById("road");
+    road.innerHTML = "";
+
+    history.forEach(x=>{
+        let d = document.createElement("div");
+        d.className = "dot";
+        d.style.background = x=="P"?"blue":x=="B"?"red":"green";
+        road.appendChild(d);
+    });
+
+    document.getElementById("ai").innerHTML = ai();
+}
+
+function ai(){
+    if(history.length < 6) return "⏳ Đang phân tích...";
+
+    let recent = history.slice(-6);
+    let b = recent.filter(x=>x=="B").length;
+    let p = recent.filter(x=>x=="P").length;
+
+    let pick = "Banker";
+    let conf = 55;
+
+    if(p > b){
+        pick = "Player";
+        conf += p;
+    } else {
+        conf += b;
+    }
+
+    return `
+    ➡️ ${pick}<br>
+    🎯 ${conf}%<br>
+    ⚠️ Risk: Medium
+    `;
+}
+</script>
+
+</body>
+</html>
